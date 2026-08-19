@@ -23,3 +23,6 @@ uvicorn app.main:app
 5. Enter the house information.
 6. Click Predict Price.
 7. The predicted price will appear on the screen. 
+## Website
+
+[Open House Price Prediction Website](file:///C:/Users/cs/Downloads/house-price-project/frontend/index.html)
