@@ -20,11 +20,5 @@ This project predicts house prices using Machine Learning.
 uvicorn app.main:app
 
 4. Open the frontend/index.html file in the browser
-## Website
 
-[Open House Price Prediction Website](file:///C:/Users/cs/Downloads/house-price-project/frontend/index.html)
-7. Click Predict Price.
-8. The predicted price will appear on the screen. 
-## Website
 
-[Open House Price Prediction Website](file:///C:/Users/cs/Downloads/house-price-project/frontend/index.html)
