@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House Price Prediction</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Result Box */
+
+        .result-box {
+            margin-top: 30px;
+            padding: 25px;
+            text-align: center;
+            background-color: #e8f1ff;
+            border: 2px solid #2563eb;
+            border-radius: 12px;
+            min-height: 80px;
+            box-sizing: border-box;
+        }
+
+        .result-title {
+            margin: 0 0 12px 0;
+            font-size: 17px;
+            color: #555;
+        }
+
+        #result {
+            margin: 0;
+            font-size: 28px;
+            color: #2563eb;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="container">
+
+
+        <h1>
+            House Price Prediction
+        </h1>
+
+
+        <p class="description">
+            Enter the house information to predict its price.
+        </p>
+
+
+        <form id="predictionForm">
+
+
+            <!-- Carpet Area -->
+
+            <div class="form-group">
+
+                <label for="carpet_area_sqft">
+                    Carpet Area (sqft)
+                </label>
+
+                <input
+                    type="number"
+                    id="carpet_area_sqft"
+                    placeholder="Enter carpet area"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Floor -->
+
+            <div class="form-group">
+
+                <label for="floor_num">
+                    Floor
+                </label>
+
+                <input
+                    type="number"
+                    id="floor_num"
+                    placeholder="Enter floor number"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Bathroom -->
+
+            <div class="form-group">
+
+                <label for="bathroom">
+                    Bathroom
+                </label>
+
+                <input
+                    type="number"
+                    id="bathroom"
+                    placeholder="Enter number of bathrooms"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Balcony -->
+
+            <div class="form-group">
+
+                <label for="balcony">
+                    Balcony
+                </label>
+
+                <input
+                    type="number"
+                    id="balcony"
+                    placeholder="Enter number of balconies"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Location -->
+
+            <div class="form-group">
+
+                <label for="location_grouped">
+                    Location
+                </label>
+
+                <input
+                    type="text"
+                    id="location_grouped"
+                    placeholder="Enter location"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Furnishing -->
+
+            <div class="form-group">
+
+                <label for="Furnishing">
+                    Furnishing
+                </label>
+
+                <select id="Furnishing" required>
+
+                    <option value="">
+                        Select Furnishing
+                    </option>
+
+                    <option value="Furnished">
+                        Furnished
+                    </option>
+
+                    <option value="Semi-Furnished">
+                        Semi-Furnished
+                    </option>
+
+                    <option value="Unfurnished">
+                        Unfurnished
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Transaction -->
+
+            <div class="form-group">
+
+                <label for="Transaction">
+                    Transaction
+                </label>
+
+                <select id="Transaction" required>
+
+                    <option value="">
+                        Select Transaction
+                    </option>
+
+                    <option value="Resale">
+                        Resale
+                    </option>
+
+                    <option value="New Property">
+                        New Property
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Ownership -->
+
+            <div class="form-group">
+
+                <label for="Ownership">
+                    Ownership
+                </label>
+
+                <select id="Ownership" required>
+
+                    <option value="">
+                        Select Ownership
+                    </option>
+
+                    <option value="Freehold">
+                        Freehold
+                    </option>
+
+                    <option value="Leasehold">
+                        Leasehold
+                    </option>
+
+                    <option value="Co-operative Society">
+                        Co-operative Society
+                    </option>
+
+                    <option value="Power Of Attorney">
+                        Power Of Attorney
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Facing -->
+
+            <div class="form-group">
+
+                <label for="facing">
+                    Facing
+                </label>
+
+                <select id="facing" required>
+
+                    <option value="">
+                        Select Facing
+                    </option>
+
+                    <option value="East">
+                        East
+                    </option>
+
+                    <option value="West">
+                        West
+                    </option>
+
+                    <option value="North">
+                        North
+                    </option>
+
+                    <option value="South">
+                        South
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Predict Button -->
+
+            <button type="submit">
+                Predict Price
+            </button>
+
+
+        </form>
+
+
+        <!-- Result -->
+
+        <div class="result-box">
+
+            <p class="result-title">
+                Estimated House Price
+            </p>
+
+            <h2 id="result">
+            </h2>
+
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+
+        document
+            .getElementById("predictionForm")
+            .addEventListener(
+                "submit",
+                async function(event) {
+
+
+                    event.preventDefault();
+
+
+                    document.getElementById(
+                        "result"
+                    ).textContent =
+                        "جاري التنبؤ...";
+
+
+                    const data = {
+
+                        carpet_area_sqft:
+                            Number(
+                                document.getElementById(
+                                    "carpet_area_sqft"
+                                ).value
+                            ),
+
+                        floor_num:
+                            Number(
+                                document.getElementById(
+                                    "floor_num"
+                                ).value
+                            ),
+
+                        bathroom:
+                            Number(
+                                document.getElementById(
+                                    "bathroom"
+                                ).value
+                            ),
+
+                        balcony:
+                            Number(
+                                document.getElementById(
+                                    "balcony"
+                                ).value
+                            ),
+
+                        location_grouped:
+                            document.getElementById(
+                                "location_grouped"
+                            ).value,
+
+                        Furnishing:
+                            document.getElementById(
+                                "Furnishing"
+                            ).value,
+
+                        Transaction:
+                            document.getElementById(
+                                "Transaction"
+                            ).value,
+
+                        Ownership:
+                            document.getElementById(
+                                "Ownership"
+                            ).value,
+
+                        facing:
+                            document.getElementById(
+                                "facing"
+                            ).value
+
+                    };
+
+
+                    try {
+
+
+                        const response =
+                            await fetch(
+                                "http://127.0.0.1:8000/predict",
+                                {
+
+                                    method: "POST",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json"
+                                    },
+
+                                    body:
+                                        JSON.stringify(data)
+
+                                }
+                            );
+
+
+                        const result =
+                            await response.json();
+
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                result.detail ||
+                                "Prediction failed"
+                            );
+
+                        }
+
+
+                        document.getElementById(
+                            "result"
+                        ).textContent =
+                            "Predicted Price: " +
+                            result.predicted_price;
+
+
+                    }
+
+
+                    catch (error) {
+
+
+                        console.error(error);
+
+
+                        document.getElementById(
+                            "result"
+                        ).textContent =
+                            "حدث خطأ في الاتصال بالـ API";
+
+
+                    }
+
+
+                }
+            );
+
+
+    </script>
+
+
+</body>
+
+</html>
